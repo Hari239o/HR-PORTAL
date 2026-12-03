@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
 import { ArrowRight, Lock, Smartphone, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -146,14 +147,24 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-10 text-center">
-            <span 
-              className="text-slate-400 text-xs cursor-pointer hover:text-slate-600 transition-colors"
-              onClick={() => setIsAdminView(!isAdminView)}
-              title="Secret Admin Toggle"
-            >
-              New to Geonixa?
-            </span>
+          <div className="mt-10 text-center space-y-2">
+            <div>
+              <span 
+                className="text-slate-400 text-xs cursor-pointer hover:text-slate-600 transition-colors"
+                onClick={() => setIsAdminView(!isAdminView)}
+                title="Secret Admin Toggle"
+              >
+                New to Geonixa?
+              </span>
+            </div>
+            <div>
+              <Link
+                href="/privacy-policy"
+                className="text-slate-400 text-xs hover:text-blue-600 underline transition-colors"
+              >
+                Privacy Policy
+              </Link>
+            </div>
           </div>
         </div>
       </div>
