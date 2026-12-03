@@ -15,3 +15,6 @@ client/.next/
 **/dist/
 *.log
 google-cloud-sdk/
+*.jks
+*.keystore
+*.aab
