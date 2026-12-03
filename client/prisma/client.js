@@ -1,7 +1,18 @@
 const { PrismaClient } = require('@prisma/client');
 
+const envDbUrl = process.env.DATABASE_URL;
+const resolvedDbUrl =
+  (envDbUrl && !envDbUrl.includes('34.93.102.183') ? envDbUrl : null) ||
+  process.env.POSTGRES_PRISMA_URL ||
+  process.env.POSTGRES_URL ||
+  envDbUrl;
+
 const globalForPrisma = global;
-const prisma = globalForPrisma.prisma || new PrismaClient();
+const prisma =
+  globalForPrisma.prisma ||
+  new PrismaClient(
+    resolvedDbUrl ? { datasources: { db: { url: resolvedDbUrl } } } : undefined
+  );
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
@@ -39,7 +50,7 @@ prisma.$use(async (params, next) => {
     if (params.action === 'create') {
       await triggerKnock(params.args.data);
       try {
-        const { sendDirectPushNotification } = require('../utils/fcm');
+        const { sendDirectPushNotification } = require('../backend/utils/fcm');
         await sendDirectPushNotification(params.args.data.userId, params.args.data.title, params.args.data.message, params.args.data.data || {});
       } catch (err) {
         console.error('Direct FCM Error:', err);
@@ -49,7 +60,7 @@ prisma.$use(async (params, next) => {
       await Promise.all(records.map(async (record) => {
         await triggerKnock(record);
         try {
-          const { sendDirectPushNotification } = require('../utils/fcm');
+          const { sendDirectPushNotification } = require('../backend/utils/fcm');
           await sendDirectPushNotification(record.userId, record.title, record.message, record.data || {});
         } catch (err) {
           console.error('Direct FCM Error:', err);
