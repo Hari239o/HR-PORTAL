@@ -23,7 +23,7 @@ const authenticate = async (req, res, next) => {
       return res.status(401).json({ error: 'Device mismatch detected. Please login from your assigned device.' });
     }
 
-    req.user = decoded;
+    req.user = { ...decoded, role: dbEmp.role };
     next();
   } catch (ex) {
     res.status(401).json({ error: 'Invalid or expired token.' });
